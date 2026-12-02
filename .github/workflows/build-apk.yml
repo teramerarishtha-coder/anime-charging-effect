@@ -24,14 +24,15 @@ jobs:
           SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
           echo "Using $SDKM"
           yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" "platforms;android-37" || echo "AGP will install missing SDK packages"
+          ls -d "$ANDROID_HOME"/platforms/android-37* || "$SDKM" "platforms;android-37.0"
           ls "$ANDROID_HOME/platforms"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        # One retry: Maven Central occasionally rate-limits hosted runners (HTTP 429).
+        run: ./gradlew assembleDebug --stacktrace || (sleep 60 && ./gradlew assembleDebug --stacktrace)
 
       - name: Upload APK
         uses: actions/upload-artifact@v5
