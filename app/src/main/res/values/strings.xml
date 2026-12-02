@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Karamatsu Shinju</string>
+    <string name="title">KARAMATSU SHINJU</string>
+    <string name="subtitle">花天狂骨枯松心中</string>
+    <string name="auto_play">Play animation when charging starts</string>
+    <string name="sound">Sound</string>
+    <string name="preview">PREVIEW BANKAI</string>
+    <string name="status_charging">● Charging</string>
+    <string name="status_not_charging">○ Not charging</string>
+    <string name="hint">Keep this app open on screen while plugging in. Press back to stop the animation.</string>
+</resources>
